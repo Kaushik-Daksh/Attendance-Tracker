@@ -4,6 +4,8 @@ A Python-based attendance tracking tool that helps university students monitor a
 
 Developed as a university group assignment using Python.
 
+![Attendance Tracker Demo](assets/attendance-tracker.png)
+
 ## Features
 
 - **Subject Presets or Custom Subjects:** Choose a ready-made subject list (B.Tech CSE, B.Tech ECE, Law) by entering its number, or enter your own subjects one at a time.
