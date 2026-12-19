@@ -1,3 +1,5 @@
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
 # Student Attendance Tracker & Recovery Report
 
 A Python-based attendance tracking tool that helps university students monitor attendance across multiple subjects, identify shortages, calculate recovery requirements, estimate how many upcoming classes they can safely miss, and test "what-if" scenarios while maintaining the required attendance percentage.
