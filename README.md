@@ -29,7 +29,7 @@ Developed as a university group assignment using Python.
 ## Technologies Used
 
 - **Language:** Python 3.8 or newer
-- **Standard Library:** `math`, `os`
+- **Standard Library:** `decimal`, `fractions`, `math`, `os`
 - **Interface:** Command-line interface (CLI) with ANSI colours
 
 The project uses only Python's standard library and does not require external packages.
@@ -193,7 +193,10 @@ $$
 
 If the result is 0, the subject is on the margin and no upcoming classes should be missed.
 
-The shortage check compares `attended × 100` with `target × conducted` directly, so no division is needed to decide the status. Recovery is rounded up with `math.ceil` and safe-skip is rounded down with `math.floor`, so both answers are always whole classes.
+The shortage check compares `attended × 100` with `target × conducted` directly.
+The target is an exact fraction, so recovery rounds up with `math.ceil` and safe-skip
+rounds down with `math.floor` without floating-point errors. For example, at a 63.2%
+target, a student who attended 78 of 124 classes needs one more class to reach 79 of 125.
 
 ### 4. Overall Attendance
 
@@ -250,11 +253,10 @@ Invalid input shows a red error message and asks again instead of crashing.
 - Data is not saved between program executions, so updates made with **Update a subject** last only for the current session, and subjects entered in custom mode are not stored as presets.
 - Subjects cannot be added or removed after the initial entry. Only the numbers of existing subjects can be updated.
 - The target attendance percentage can be changed while the program runs, but it is not remembered between runs. The default of 75% is changed permanently by editing `TARGET_PERCENTAGE` in the code.
-- Targets are rounded to 2 decimal places.
+- Targets are rounded to 2 decimal places, with exact ties rounded to the nearest even hundredth.
 - The what-if calculator applies the same scenario (skip or attend, and the same N) to all selected subjects in one run.
 - Subject names are not shortened, so very long names can push the table and chart columns out of alignment (the name column is 22 characters wide).
 - Pressing Ctrl+C (or closing the input stream) stops the program immediately with Python's default message instead of a custom goodbye.
-- Calculations use normal floating-point numbers, so for targets with decimals (for example 80.1%), a recovery or safe-skip figure could in rare cases be off by one class.
 - Colours use ANSI escape codes and are always printed. Terminals that do not support them may show stray characters (such as `[32m`) instead of colours.
 - Attendance recommendations are mathematical estimates and assume the entered class counts are accurate.
 - Display rounding: A subject at 74.996% shows as 75.00% but is marked SHORTAGE.
