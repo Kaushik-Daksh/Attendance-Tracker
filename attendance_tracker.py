@@ -387,6 +387,13 @@ def what_if_calculator(records, target_percentage=TARGET_PERCENTAGE):
 
 def main():
     """Interactive driver."""
+    try:
+        run_tracker()
+    except (KeyboardInterrupt, EOFError):
+        print("\n" + paint("Goodbye!", GREEN))
+
+
+def run_tracker():
     print(paint("Welcome to the Student Attendance Tracker!", BOLD, CYAN))
     target = read_target_percentage()
     subjects = choose_subjects(PRESETS)
