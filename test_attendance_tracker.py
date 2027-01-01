@@ -1,7 +1,24 @@
+import io
 import unittest
+from contextlib import redirect_stdout
 from unittest.mock import patch
 
-from attendance_tracker import apply_scenario, calculate_attendance, calculate_overall, read_target_percentage
+from attendance_tracker import (
+    PRESETS, apply_scenario, calculate_attendance, calculate_overall, main, read_target_percentage,
+)
+
+
+class ExitTests(unittest.TestCase):
+    def test_interrupts_at_start_subject_entry_and_menu(self):
+        custom = ["", str(len(PRESETS) + 1)]
+        menu = custom + ["Math", "10", "8", "n"]
+        for answers in ([], custom, menu, menu + ["1"]):
+            for interruption in (KeyboardInterrupt, EOFError):
+                with self.subTest(answers=answers, interruption=interruption):
+                    output = io.StringIO()
+                    with patch("builtins.input", side_effect=answers + [interruption]), redirect_stdout(output):
+                        main()
+                    self.assertIn("Goodbye!", output.getvalue())
 
 
 class AttendanceTests(unittest.TestCase):
